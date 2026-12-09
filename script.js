@@ -14,4 +14,6 @@ function show(k){ci=(k+cur.length)%cur.length;const b=cur[ci],m=b.querySelector(
 gal.forEach(li=>li.firstElementChild.onclick=e=>{cur=gal.filter(x=>!x.hidden).map(x=>x.firstElementChild).filter(x=>!x.disabled);show(cur.indexOf(e.currentTarget))});
 $('#lx').onclick=()=>lb.close();$('#lp').onclick=()=>show(ci-1);$('#ln').onclick=()=>show(ci+1);
 lb.onclick=e=>{if(e.target===lb)lb.close()};lb.onkeydown=e=>{if(e.key==='ArrowLeft')show(ci-1);if(e.key==='ArrowRight')show(ci+1)};
-})();
+let tx=0;
+lb.addEventListener('touchstart',e=>{tx=e.changedTouches[0].clientX},{passive:true});
+lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(ci+(d<0?1:-1))});})();
